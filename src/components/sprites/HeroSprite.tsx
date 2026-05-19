@@ -268,7 +268,6 @@ export default function HeroSprite({ type, name, isAttacking, isDamaged, style }
           <div className="w-11 h-1.5 bg-emerald-400/35 rounded-full blur-[1px]" />
         </div>
       )}
-    </div>om-1" />
     </div>
   );
 }
