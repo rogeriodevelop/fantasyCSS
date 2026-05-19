@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap');
+
+:root {
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-medieval: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-retro: 'Press Start 2P', 'Courier New', Courier, monospace;
+
+  /* Colors */
+  --bg-deep: #060913;
+  --bg-darker: #02040a;
+  --panel-bg: rgba(9, 15, 30, 0.7);
+  --panel-border: rgba(99, 102, 241, 0.2);
+  --gold-primary: #fbbf24;
+  --gold-glow: rgba(251, 191, 36, 0.4);
+  
+  --color-knight: #3b82f6;
+  --color-mage: #a855f7;
+  --color-rogue: #10b981;
+  --color-monster: #ef4444;
+
+  /* Card / Dialog RPG Styles */
+  --rpg-border: #ffffff;
+  --rpg-blue: linear-gradient(to bottom, #0000a8 0%, #000056 100%);
+  --rpg-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Base resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.08);
+}
+
+/* RPG Classic Dialog Box */
+.rpg-dialog-box {
+  background: var(--rpg-blue);
+  border: 3px solid var(--rpg-border);
+  border-radius: 8px;
+  box-shadow: 
+    0 0 0 1px #000, 
+    inset 0 0 0 3px #000000,
+    var(--rpg-shadow);
+  padding: 16px;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  position: relative;
+}
+
+.rpg-dialog-header {
+  font-family: var(--font-medieval);
+  color: var(--gold-primary);
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-shadow: 2px 2px 0px #000000;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* RPG Classic Buttons */
+.rpg-btn {
+  background: linear-gradient(to bottom, #0056b3 0%, #002d62 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #000;
+  border-radius: 6px;
+  color: white;
+  padding: 10px 20px;
+  font-family: var(--font-medieval);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rpg-btn:hover {
+  filter: brightness(1.2);
+  box-shadow: 0 0 8px var(--gold-glow), 0 0 0 1px #000;
+}
+
+.rpg-btn:active {
+  transform: scale(0.95);
+}
+
+.rpg-btn-disabled {
+  filter: grayscale(0.8);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #312e81;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4338ca;
+}
+
+/* ------------------- ANIMATIONS KEYFRAMES ------------------- */
+
+/* Flutuação Suave (Idle Heróis) */
+@keyframes hero-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Idle de Monstro (Quicada) */
+@keyframes monster-bounce {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.05, 0.95) translateY(-3px);
+  }
+}
+
+/* Tremedeira da Arena (Dano) */
+@keyframes arena-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-2px, -1px) rotate(-0.5deg); }
+  20% { transform: translate(-3px, 0px) rotate(0.5deg); }
+  30% { transform: translate(0px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(0.5deg); }
+  50% { transform: translate(-1px, 2px) rotate(-0.5deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(2px, 1px) rotate(-0.5deg); }
+  80% { transform: translate(-1px, -1px) rotate(0.5deg); }
+  90% { transform: translate(2px, 2px) rotate(0deg); }
+}
+
+/* Dano Flutuante */
+@keyframes float-damage {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-40px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.8);
+  }
+}
+
+/* Animação Cíclica da Maga da Fase 30 */
+@keyframes spin {
+  from {
+    transform: rotate(0deg) translateX(45px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(45px) rotate(-360deg);
+  }
+}
+
+/* Classes utilitárias de animação */
+.animate-hero-idle {
+  animation: hero-float 3s ease-in-out infinite;
+}
+
+.animate-monster-idle {
+  animation: monster-bounce 2.5s ease-in-out infinite;
+}
+
+.arena-damaged {
+  animation: arena-shake 0.4s ease-in-out;
+}
+
+.damage-popup {
+  position: absolute;
+  color: #ef4444;
+  font-family: var(--font-retro);
+  font-size: 14px;
+  font-weight: bold;
+  text-shadow: 2px 2px 0px #000;
+  pointer-events: none;
+  z-index: 50;
+  animation: float-damage 1s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+.mana-popup {
+  position: absolute;
+  color: #3b82f6;
+  font-family: var(--font-retro);
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 2px 2px 0px #000;
+  pointer-events: none;
+  z-index: 50;
+  animation: float-damage 1s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+/* Corte de Espada */
+@keyframes slash-effect {
+  0% { transform: scaleX(0) rotate(15deg); opacity: 0; }
+  50% { transform: scaleX(1.2) rotate(-10deg); opacity: 1; }
+  100% { transform: scaleX(1) rotate(-15deg); opacity: 0; }
+}
+
+.sword-slash {
+  position: absolute;
+  width: 80px;
+  height: 6px;
+  background: white;
+  box-shadow: 0 0 10px #3b82f6, 0 0 20px #ffffff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 40;
+  animation: slash-effect 0.2s ease-out forwards;
+}
+
+/* Efeito de Bola de Fogo */
+@keyframes fireball-travel {
+  0% { transform: scale(0.2); opacity: 0.5; left: 10%; }
+  100% { transform: scale(1.5); opacity: 0; left: 80%; }
+}
+
+.fireball-particle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle, #f97316 0%, #ef4444 60%, transparent 100%);
+  box-shadow: 0 0 12px #f97316, 0 0 24px #ea580c;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 40;
+  animation: fireball-travel 0.35s ease-in forwards;
+}
