@@ -278,3 +278,79 @@ body {
   z-index: 40;
   animation: fireball-travel 0.35s ease-in forwards;
 }
+
+/* Alinhamento padrão dos heróis no sandbox para evitar desalinhamento vertical nas fases de Flexbox */
+#arena-batalha-sandbox {
+  display: flex;
+  align-items: center;
+}
+
+/* Tabuleiro místico de combate grid-overlay */
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+  position: relative;
+}
+
+.bg-grid-pattern::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(9, 15, 30, 0) 20%, rgba(2, 4, 10, 0.75) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Animações Premium para Heróis & Monstros */
+
+/* Rotação lenta da runa de contenção */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+/* Batimento de asas do Dragão */
+@keyframes wing-flap-left {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-8deg) translateY(-2px); }
+}
+@keyframes wing-flap-right {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(8deg) translateY(-2px); }
+}
+.animate-wing-left {
+  animation: wing-flap-left 3s ease-in-out infinite;
+  transform-origin: 20px 30px;
+}
+.animate-wing-right {
+  animation: wing-flap-right 3s ease-in-out infinite;
+  transform-origin: 40px 30px;
+}
+
+/* Pulsação das runas ciano do Golem */
+@keyframes rune-pulse {
+  0%, 100% { opacity: 0.45; filter: drop-shadow(0 0 1px #22d3ee); }
+  50% { opacity: 1; filter: drop-shadow(0 0 6px #22d3ee); }
+}
+.animate-golem-runes {
+  animation: rune-pulse 2s ease-in-out infinite;
+}
+
+/* Órbitas tridimensionais dos orbes de matéria escura do Boss */
+@keyframes orb-orbit {
+  0% { transform: rotate(0deg) translateX(28px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(28px) rotate(-360deg); }
+}
+.animate-boss-orb-1 {
+  animation: orb-orbit 5s linear infinite;
+  transform-origin: 30px 35px;
+}
+.animate-boss-orb-2 {
+  animation: orb-orbit 5s linear infinite reverse;
+  transform-origin: 30px 35px;
+}

@@ -51,7 +51,7 @@ export const levels: Level[] = [
     defaultCode: "display: flex;\n  ",
     solution: "display: flex;\n  justify-content: flex-end;",
     hint: "Use 'justify-content: flex-end;' para mover o herói para a direita.",
-    targets: [{ id: "slime-1", name: "Giga Slime", type: "slime", hp: 100, x: 80, y: 50 }],
+    targets: [{ id: "slime-1", name: "Giga Slime", type: "slime", hp: 100, x: 92, y: 50 }],
     heroes: [{ id: "knight-1", name: "Sir Cedric", type: "knight", hp: 120, mp: 30 }]
   },
   {

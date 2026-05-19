@@ -96,7 +96,7 @@ export default function BattleArena({
         }
       }
 
-      // Validador padrão por colisor centro-a-centro
+      // Validador padrão por colisor híbrido (pixels ou percentagem)
       let allTargetsMet = true;
 
       for (let i = 0; i < level.targets.length; i++) {
@@ -118,13 +118,19 @@ export default function BattleArena({
           const hCenterX = hRect.left + hRect.width / 2;
           const hCenterY = hRect.top + hRect.height / 2;
 
-          // Distância Euclidiana em Pixels
-          const dx = tCenterX - hCenterX;
-          const dy = tCenterY - hCenterY;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+          // 1. Distância Euclidiana em Pixels (ideal para telas pequenas ou alvos próximos)
+          const dxPx = tCenterX - hCenterX;
+          const dyPx = tCenterY - hCenterY;
+          const distancePx = Math.sqrt(dxPx * dxPx + dyPx * dyPx);
 
-          // Tolerância física de 35px para sucesso na arena de colisão
-          if (distance <= 38) {
+          // 2. Distância Euclidiana em Percentagem do Sandbox (ideal para escalas responsivas em telas grandes)
+          const sandboxRect = sandboxRef.current!.getBoundingClientRect();
+          const dxPct = ((tCenterX - hCenterX) / sandboxRect.width) * 100;
+          const dyPct = ((tCenterY - hCenterY) / sandboxRect.height) * 100;
+          const distancePct = Math.sqrt(dxPct * dxPct + dyPct * dyPct);
+
+          // Tolerância física robusta: 42px ou 9% de desvio relativo do contêiner
+          if (distancePx <= 42 || distancePct <= 9) {
             targetOverlapped = true;
           }
         });
@@ -189,11 +195,12 @@ export default function BattleArena({
                 ...((target.style ? { gridColumn: 'auto', gridRow: 'auto' } : {}) as any)
               }}
             >
-              {/* Círculo do Alvo Rúnico Brilhante */}
+              {/* Círculo do Alvo Rúnico Brilhante e Místico */}
               <div className="relative w-16 h-16 flex items-center justify-center">
-                <div className="absolute w-14 h-14 rounded-full border-2 border-dashed border-red-500/40 animate-spin-slow" />
-                <div className="absolute w-10 h-10 rounded-full bg-red-950/40 border border-red-500/30 flex items-center justify-center animate-pulse">
-                  <Sparkles className="w-4 h-4 text-red-500/50" />
+                <div className="absolute w-16 h-16 rounded-full border-2 border-dashed border-red-500/50 animate-spin-slow shadow-[0_0_12px_rgba(239,68,68,0.2)]" />
+                <div className="absolute w-12 h-12 rounded-full border border-double border-red-600/40 animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.3)]" />
+                <div className="absolute w-9 h-9 rounded-full bg-gradient-to-br from-red-950/60 to-slate-900 border border-red-500/40 flex items-center justify-center animate-pulse">
+                  <Sparkles className="w-4 h-4 text-red-400 drop-shadow-[0_0_4px_#ef4444]" />
                 </div>
 
                 {/* Monstro Acoplado sobre o Alvo */}
@@ -214,7 +221,7 @@ export default function BattleArena({
         <div
           ref={sandboxRef}
           id="arena-batalha-sandbox"
-          className="w-full h-full p-4 relative"
+          className="w-full h-full relative"
           style={level.arenaStyle}
         >
           {level.heroes.map((hero) => (
