@@ -122,7 +122,8 @@ export const levels: Level[] = [
       { id: "knight-1", name: "Sir Cedric", type: "knight", hp: 120, mp: 30 },
       { id: "mage-1", name: "Valaria", type: "mage", hp: 80, mp: 100 },
       { id: "rogue-1", name: "Eldrin", type: "rogue", hp: 90, mp: 40 }
-    ]
+    ],
+    arenaStyle: { justifyContent: "space-around" }
   },
   {
     id: 5,
@@ -144,7 +145,8 @@ export const levels: Level[] = [
     heroes: [
       { id: "knight-1", name: "Sir Cedric", type: "knight", hp: 120, mp: 30 },
       { id: "mage-1", name: "Valaria", type: "mage", hp: 80, mp: 100 }
-    ]
+    ],
+    arenaStyle: { justifyContent: "space-between" }
   },
   {
     id: 6,
@@ -210,7 +212,8 @@ export const levels: Level[] = [
       { id: "k-2", name: "Guerreiro 2", type: "knight", hp: 100, mp: 0, style: "width: 40%; margin: 5px;" },
       { id: "m-1", name: "Maga 1", type: "mage", hp: 80, mp: 50, style: "width: 40%; margin: 5px;" },
       { id: "m-2", name: "Maga 2", type: "mage", hp: 80, mp: 50, style: "width: 40%; margin: 5px;" }
-    ]
+    ],
+    arenaStyle: { justifyContent: "space-between" }
   },
   {
     id: 9,

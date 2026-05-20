@@ -15,28 +15,37 @@ export default function MonsterSprite({ type, name, hp, maxHp, isDamaged, style 
 
   return (
     <div
-      className={`relative w-20 h-24 flex flex-col items-center justify-end select-none transition-all duration-200 animate-monster-idle`}
+      className={`relative w-20 h-24 flex flex-col items-center justify-end select-none transition-all duration-200 ${
+        isDamaged ? 'animate-monster-damaged' : 'animate-monster-idle'
+      }`}
       style={{
-        filter: isDamaged ? 'brightness(1.5) sepia(1) saturate(5) hue-rotate(-50deg)' : 'none',
+        filter: isDamaged ? 'brightness(1.6) sepia(1) saturate(6) hue-rotate(-50deg) drop-shadow(0 0 15px rgba(239,68,68,0.8))' : 'none',
         ...style
       }}
     >
       {/* Nome e Vida do Monstro */}
-      <div className="absolute -top-11 flex flex-col items-center gap-1 w-24 z-10">
+      <div className="absolute -top-12 flex flex-col items-center gap-1.5 w-24 z-10">
         <span 
-          className="text-[10px] font-bold text-red-200 tracking-wider whitespace-nowrap bg-slate-950/90 px-2 py-0.5 border border-red-900/50 rounded shadow-md"
+          className="text-[9px] font-bold text-red-100 tracking-wider whitespace-nowrap bg-slate-950/95 px-2 py-0.5 border border-red-800/60 rounded shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
           style={{ fontFamily: "var(--font-sans)" }}
         >
           {name}
         </span>
-        {/* Barra de HP */}
-        <div className="w-16 h-1.5 bg-slate-900 border border-slate-700/60 rounded-full overflow-hidden">
+        {/* Barra de HP de Alta Fidelidade (Dreno Duplo) */}
+        <div className="relative w-20 h-2.5 bg-slate-950 border border-slate-600/70 rounded-full shadow-[inset_0_1px_3px_rgba(0,0,0,0.8)] overflow-hidden p-[1px]">
+          {/* Barra de Trás (Dreno Lento Amarelo) */}
           <div 
-            className="h-full bg-red-500 transition-all duration-300"
-            style={{ width: `${hpPercent}%` }}
+            className="absolute top-[1px] left-[1px] bottom-[1px] bg-yellow-500/80 rounded-full transition-all duration-700 ease-out"
+            style={{ width: `calc(${hpPercent}% - 2px)` }}
+          />
+          {/* Barra da Frente (Dreno Rápido Vermelho) */}
+          <div 
+            className="absolute top-[1px] left-[1px] bottom-[1px] bg-gradient-to-r from-red-700 via-red-500 to-rose-400 rounded-full transition-all duration-250 ease-out shadow-[0_0_4px_rgba(239,68,68,0.5)]"
+            style={{ width: `calc(${hpPercent}% - 2px)` }}
           />
         </div>
       </div>
+
 
       {/* Corpo do Monstro (Desenho SVG Premium de Altíssima Fidelidade) */}
       <div className="relative w-18 h-20 flex items-center justify-center">
